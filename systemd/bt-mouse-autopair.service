@@ -1,0 +1,13 @@
+[Unit]
+Description=Auto re-pair Bluetooth mouse after Easy-Switch
+After=bluetooth.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/bin/bt-mouse-autopair.py
+# Uncomment and edit to match your device name (see `bluetoothctl devices`):
+# Environment=BT_MOUSE_NAME=Logi M550 L
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
